@@ -248,16 +248,6 @@
             </select>
           </div>
 
-          <!-- 批量组卷操作提示 -->
-          <div class="flex items-center gap-2">
-            <button onclick="selectAllFilteredForExam()" class="text-xs px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium transition">
-              全选当前筛选题入卷
-            </button>
-            <button onclick="openExamModal()" class="text-xs px-3 py-1.5 rounded-lg bg-sage-500 hover:bg-sage-600 text-white font-medium transition flex items-center gap-1">
-              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-              <span>生成 A4 试卷 (<span id="lib-selected-badge">0</span>)</span>
-            </button>
-          </div>
         </div>
       </div>
 
@@ -1411,7 +1401,7 @@
       const examLabel = document.getElementById('exam-count-label');
       const settingsExamCount = document.getElementById('settings-exam-count');
 
-      libBadge.textContent = count;
+      if (libBadge) libBadge.textContent = count;
       examLabel.textContent = count;
       if (settingsExamCount) settingsExamCount.textContent = count;
 
